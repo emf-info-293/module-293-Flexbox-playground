@@ -1,0 +1,297 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f2f7;
+  color: #1e1e1e;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+  text-align: center;
+  padding: 24px 12px;
+  background: white;
+  border-bottom: 3px solid #e5e1ee;
+}
+header h1 { margin: 0 0 6px; }
+header p { margin: 0; opacity: .7; }
+
+/* ---------------- TOOLBAR ---------------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 10px 12px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 2px solid #ebe6f4;
+  border-radius: 999px;
+  padding: 6px 12px;
+  box-shadow: 0 6px 14px rgba(30, 0, 80, .06);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: #6f4aa8;
+}
+
+.btn{
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid #ebe6f4;
+  background: white;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(30, 0, 80, .06);
+}
+.btn:active{ transform: translateY(1px); }
+
+select, input {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #d9d9d9;
+  background: white;
+  min-width: 0;
+  width: 100%;
+}
+
+/* ---------------- LAYOUT ---------------- */
+/* colonne gauche fixe + colonne droite flexible */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+/* ---------------- PANEL GAUCHE ---------------- */
+.panel {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 20px rgba(30, 0, 80, .08);
+  border: 2px solid #ebe6f4;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.panel h2 {
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+  display: inline-block;
+  padding: 4px 8px;
+  background: #efe9fb;
+  border-radius: 8px;
+  border: 1px solid #e0d6f6;
+}
+
+/* grille de contrôles */
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.controls-grid label {
+  display: grid;
+  gap: 4px;
+  background: #f7f4fd;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px dashed #d8cdef;
+  min-width: 0;
+}
+
+
+/* contrôle par défaut flexbox (spécificité + forte) */
+.controls-grid label.is-default {
+  border-color: #22c55e !important;
+  background: #ecfdf5 !important; /* <-- important aussi */
+}
+
+.controls-grid label.is-default select {
+  border-color: #22c55e !important;
+  color: #166534 !important;
+  font-weight: 700;
+}
+
+/* petit badge "défaut" */
+.controls-grid label.is-default::after {
+  content: "défaut";
+  justify-self: start;
+  font-size: .75rem;
+  color: #166534;
+  background: #bbf7d0;
+  border: 1px solid #22c55e;
+  padding: 1px 6px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+
+/* ---------------- COLONNE DROITE ---------------- */
+/* IMPORTANT : minmax(0,1fr) empêche la colonne de s'élargir */
+.rightCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0; /* grid item peut rétrécir */
+}
+
+/* cartes droites */
+.codeArea,
+.demoArea {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 20px rgba(30, 0, 80, .08);
+  border: 2px solid #ebe6f4;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;  /* essentiel en grid */
+}
+
+.codeArea h2,
+.demoArea h2{
+  margin: 0;
+  font-size: 1.05rem;
+  background: #ffffff;
+  border: 2px solid #ebe6f4;
+  border-radius: 10px;
+  padding: 6px 10px;
+  width: fit-content;
+}
+
+/* zone résultat :
+   overflow-x:auto => min-width:0 en grid, donc pas d'élargissement
+   padding-right => place visible pour voir déborder */
+.demoArea {
+  overflow-x: auto;
+  padding-right: 180px;
+}
+
+/* ---------------- DEMO FLEX ---------------- */
+/* container cible : largeur FIXE, jamais max-content */
+.demo {
+  background: #6f4aa8;
+  border-radius: 12px;
+  padding: 8px;
+  border: 3px solid #4b2e78;
+
+  display: flex;
+  gap: 8px;          /* écrasé par JS */
+
+  min-height: 260px;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  overflow: visible; /* items peuvent dépasser du violet */
+}
+
+/* items : pas de min-width bloquante => flex-basis visible */
+.item {
+  background: #f4a133;
+  border: 2px solid #c77712;
+  border-radius: 8px;
+
+  min-width: 0;
+  min-height: 50px;
+  padding: 6px 10px;
+
+  display: grid;
+  place-items: center;
+  color: #1b1204;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+/* hauteurs initiales différentes */
+.item:nth-child(1){ min-height: 60px; }
+.item:nth-child(2){ min-height: 80px; }
+.item:nth-child(3){ min-height: 70px; }
+.item:nth-child(4){ min-height: 100px; }
+.item:nth-child(5){ min-height: 90px; }
+.item:nth-child(6){ min-height: 80px; }
+
+.item.is-target {
+  outline: 3px dashed #fff;
+  outline-offset: 2px;
+}
+
+/* ---------------- CODE ---------------- */
+.code {
+  margin: 0;
+  padding: 10px 12px;
+  background: #121018;
+  color: #dcd7ea;
+  border-radius: 8px;
+  font-size: .9rem;
+  line-height: 1.35;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+
+  /*pour fond blanc pour impression des cartes*/
+  /*
+  .code{
+    background: #f8f8f8;   
+    color: #1e1e1e;
+    border: 1px solid #e1e4e8;
+  }
+  */
+  
+
+.code.is-hidden { display:none; }
+
+/* --- Couleurs type VS Code Dark+ --- */
+.tok-sel  { color: #DCDCAA; }  /* sélecteurs -> même teinte que fonctions Dark+ */
+.tok-prop { color: #7dd3fc; }  /* propriétés -> couleur "keyword" */
+.tok-val  { color: #d58565; }  /* valeurs -> couleur "string" */
+.tok-com  { color: #6A9955; font-style: italic; }  /* commentaires */
+.tok-brace{ color: #D4D4D4; }  /* gris clair (couleur texte par défaut Dark+) */
+
+/* Variante Light Modern pour impression des cartes */
+/*
+
+.tok-sel   { color: #8d5c37; }  
+.tok-prop  { color: #0f53a7; }  
+.tok-val   { color: #8A2C2C; }  
+.tok-com   { color: #4fc428; font-style: italic; } 
+.tok-brace { color: #2B2B2B; }
+*/
+
+
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1100px) {
+  .rightCol {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+  .demoArea {
+    padding-right: 100px;
+  }
+}

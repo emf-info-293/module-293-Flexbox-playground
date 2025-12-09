@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flexbox Playground</title>
+  <link rel="stylesheet" href="./style/style.css" />
+</head>
+
+<body>
+  <header>
+    <h1>Flexbox Playground</h1>
+    <p>Testes toutes les combinaisons!</p>
+  </header>
+
+  <!-- barre du haut -->
+  <div class="toolbar">
+    <label class="toggle">
+      <input id="toggleCode" type="checkbox" checked>
+      <span>Afficher le code</span>
+    </label>
+
+    <label class="toggle">
+      <span>Nb d’enfants</span>
+      <select id="childCount">
+        <option>3</option>
+        <option selected>4</option>
+        <option>5</option>
+        <option>6</option>
+      </select>
+    </label>
+
+    <button id="btnReset" class="btn">Reset</button>
+    <button id="btnRandom" class="btn">Random</button>
+
+    <label class="toggle">
+      <span>Presets</span>
+      <select id="presetSelect">
+        <option value="">— choisir —</option>
+        <option value="center-row">Centré en ligne</option>
+        <option value="space-between-wrap">Wrap + space-between</option>
+        <option value="column-end">Colonne bas</option>
+        <option value="items-stretch">Stretch items</option>
+        <option value="holy-grail-ish">Holy-grail-ish</option>
+        <option value="nowrap-overflow">No-wrap overflow</option>
+        <option value="basis-demo">Demo flex-basis</option>
+      </select>
+    </label>
+  </div>
+
+  <main class="layout">
+
+    <!-- Panneau réglages -->
+    <section class="panel">
+      <h2>Réglages du parent (.container)</h2>
+
+      <form id="parentControls" class="controls-grid">
+
+        <label>
+          flex-direction
+          <select name="flex-direction">
+            <option value="row" data-default>row</option>
+            <option value="row-reverse">row-reverse</option>
+            <option value="column">column</option>
+            <option value="column-reverse">column-reverse</option>
+          </select>
+        </label>
+
+        <label>
+          flex-wrap
+          <select name="flex-wrap">
+            <option value="nowrap" data-default>nowrap</option>
+            <option value="wrap">wrap</option>
+            <option value="wrap-reverse">wrap-reverse</option>
+          </select>
+        </label>
+
+        <label>
+          justify-content
+          <select name="justify-content">
+            <option value="flex-start" data-default>flex-start</option>
+            <option value="center">center</option>
+            <option value="flex-end">flex-end</option>
+            <option value="space-between">space-between</option>
+            <option value="space-around">space-around</option>
+            <option value="space-evenly">space-evenly</option>
+          </select>
+        </label>
+
+        <label>
+          align-items
+          <select name="align-items">
+            <option value="stretch" data-default>stretch</option>
+            <option value="flex-start">flex-start</option>
+            <option value="center">center</option>
+            <option value="flex-end">flex-end</option>
+            <option value="baseline">baseline</option>
+          </select>
+        </label>
+
+        <label>
+          align-content
+          <select name="align-content">
+            <option value="stretch" data-default>stretch</option>
+            <option value="flex-start">flex-start</option>
+            <option value="center">center</option>
+            <option value="flex-end">flex-end</option>
+            <option value="space-between">space-between</option>
+            <option value="space-around">space-around</option>
+            <option value="space-evenly">space-evenly</option>
+          </select>
+        </label>
+
+        <label>
+          gap
+          <select name="gap">
+            <option value="0px" data-default>0px</option>
+            <option value="4px">4px</option>
+            <option value="8px" selected>8px</option>
+            <option value="12px">12px</option>
+            <option value="16px">16px</option>
+          </select>
+        </label>
+
+      </form>
+
+      <h2>Réglage de l'enfants (.item) sélectionné</h2>
+
+      <form id="childControls" class="controls-grid">
+
+        <!-- item ciblé en premier -->
+        <label>
+          Item ciblé
+          <select name="target-item" id="targetItem">
+            <option value="1">item 1</option>
+            <option value="2" selected>item 2</option>
+            <option value="3">item 3</option>
+            <option value="4">item 4</option>
+            <option value="5">item 5</option>
+            <option value="6">item 6</option>
+          </select>
+        </label>
+
+        <label>
+          flex-grow
+          <select name="flex-grow">
+            <option value="0" selected data-default>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </label>
+
+        <label>
+          flex-shrink
+          <select name="flex-shrink">
+            <option value="0">0</option>
+            <option value="1" selected data-default>1</option>
+            <option value="2">2</option>
+          </select>
+        </label>
+
+        <label>
+          flex-basis
+          <select name="flex-basis">
+            <option value="auto" selected data-default>auto</option>
+            <option value="0">0</option>
+            <option value="50px">50px</option>
+            <option value="100px">100px</option>
+            <option value="150px">150px</option>
+            <option value="200px">200px</option>
+            <option value="25%">25%</option>
+            <option value="50%">50%</option>
+          </select>
+        </label>
+
+        <label>
+          order
+          <select name="order">
+            <option value="-2">-2</option>
+            <option value="-1">-1</option>
+            <option value="0" selected data-default>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+          </select>
+        </label>
+
+        <label>
+          align-self
+          <select name="align-self">
+            <option value="auto" selected data-default>auto</option>
+            <option value="stretch">stretch</option>
+            <option value="flex-start">flex-start</option>
+            <option value="center">center</option>
+            <option value="flex-end">flex-end</option>
+            <option value="baseline">baseline</option>
+          </select>
+        </label>
+
+      </form>
+    </section>
+
+    <!-- Colonne droite : Code + Résultat côte à côte -->
+    <section class="rightCol">
+
+      <section class="codeArea">
+        <h2>Code</h2>
+        <pre class="code"><code id="codeParent"></code></pre>
+        <pre class="code"><code id="codeChild"></code></pre>
+      </section>
+
+      <section class="demoArea">
+        <h2>Résultat</h2>
+        <div id="demo" class="demo demo--big"></div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <script src="./script/script.js"></script>
+</body>
+</html>
