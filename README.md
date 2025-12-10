@@ -1,1 +1,4 @@
-# module-293-Flexbox-playground
+# Flexbox-playground
+
+Utilitaire pour créer les combinaisons des propriétés flex.
+
