@@ -1,18 +1,100 @@
+/* ---------------- VARIABLES ---------------- */
+:root {
+  /* couleurs générales */
+  --color-bg: #f4f2f7;
+  --color-text: #1e1e1e;
+  --color-surface: #ffffff;
+  --color-border: #ebe6f4;
+  --color-header-border: #e5e1ee;
+  --color-input-border: #d9d9d9;
+
+  /* violet (accent) */
+  --color-accent: #6f4aa8;
+  --color-accent-dark: #4b2e78;
+  --color-accent-light: #efe9fb;
+  --color-accent-light-border: #e0d6f6;
+  --color-control-bg: #f7f4fd;
+  --color-control-border: #d8cdef;
+
+  /* vert (valeur par défaut) */
+  --color-default: #22c55e;
+  --color-default-bg: #ecfdf5;
+  --color-default-text: #166534;
+  --color-default-badge: #bbf7d0;
+
+  /* items de la démo */
+  --color-item: #f4a133;
+  --color-item-border: #c77712;
+  --color-item-text: #1b1204;
+
+  /* bloc de code */
+  --code-bg: #121018;
+  --code-text: #dcd7ea;
+  --code-border: none;
+
+  /* coloration syntaxique (VS Code Dark+) */
+  --tok-sel: #DCDCAA;    /* sélecteurs -> même teinte que fonctions Dark+ */
+  --tok-prop: #7dd3fc;   /* propriétés -> couleur "keyword" */
+  --tok-val: #d58565;    /* valeurs -> couleur "string" */
+  --tok-com: #6A9955;    /* commentaires */
+  --tok-brace: #D4D4D4;  /* gris clair (couleur texte par défaut Dark+) */
+
+  /* bordures */
+  --border-card: 2px solid var(--color-border);
+
+  /* arrondis */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  /* ombres */
+  --shadow-sm: 0 6px 14px rgba(30, 0, 80, .06);
+  --shadow-card: 0 8px 20px rgba(30, 0, 80, .08);
+
+  /* espacements */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-card: 14px;
+  --space-lg: 16px;
+
+  /* typographie */
+  --font-size-h2: 1.05rem;
+}
+
+/* Variante fond blanc / Light Modern pour impression des cartes :
+   décommenter ce bloc pour écraser les variables du code */
+/*
+:root {
+  --code-bg: #f8f8f8;
+  --code-text: #1e1e1e;
+  --code-border: 1px solid #e1e4e8;
+
+  --tok-sel: #8d5c37;
+  --tok-prop: #0f53a7;
+  --tok-val: #8A2C2C;
+  --tok-com: #4fc428;
+  --tok-brace: #2B2B2B;
+}
+*/
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: #f4f2f7;
-  color: #1e1e1e;
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 /* ---------------- HEADER ---------------- */
 header {
   text-align: center;
-  padding: 24px 12px;
-  background: white;
-  border-bottom: 3px solid #e5e1ee;
+  padding: 24px var(--space-md);
+  background: var(--color-surface);
+  border-bottom: 3px solid var(--color-header-border);
 }
 header h1 { margin: 0 0 6px; }
 header p { margin: 0; opacity: .7; }
@@ -23,18 +105,18 @@ header p { margin: 0; opacity: .7; }
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
-  padding: 10px 12px;
+  padding: 10px var(--space-md);
 }
 
 .toggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: #ffffff;
-  border: 2px solid #ebe6f4;
-  border-radius: 999px;
-  padding: 6px 12px;
-  box-shadow: 0 6px 14px rgba(30, 0, 80, .06);
+  gap: var(--space-sm);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-pill);
+  padding: 6px var(--space-md);
+  box-shadow: var(--shadow-sm);
   font-weight: 600;
   cursor: pointer;
   user-select: none;
@@ -42,25 +124,25 @@ header p { margin: 0; opacity: .7; }
 .toggle input {
   width: 18px;
   height: 18px;
-  accent-color: #6f4aa8;
+  accent-color: var(--color-accent);
 }
 
-.btn{
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 2px solid #ebe6f4;
-  background: white;
+.btn {
+  padding: 6px var(--space-md);
+  border-radius: var(--radius-pill);
+  border: var(--border-card);
+  background: var(--color-surface);
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 14px rgba(30, 0, 80, .06);
+  box-shadow: var(--shadow-sm);
 }
-.btn:active{ transform: translateY(1px); }
+.btn:active { transform: translateY(1px); }
 
 select, input {
-  padding: 6px 8px;
-  border-radius: 8px;
-  border: 1px solid #d9d9d9;
-  background: white;
+  padding: 6px var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-input-border);
+  background: var(--color-surface);
   min-width: 0;
   width: 100%;
 }
@@ -70,58 +152,58 @@ select, input {
 .layout {
   display: grid;
   grid-template-columns: minmax(320px, 420px) 1fr;
-  gap: 16px;
-  padding: 16px;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
 }
 
 /* ---------------- PANEL GAUCHE ---------------- */
 .panel {
-  background: #ffffff;
-  border-radius: 14px;
-  padding: 14px;
-  box-shadow: 0 8px 20px rgba(30, 0, 80, .08);
-  border: 2px solid #ebe6f4;
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: var(--space-card);
+  box-shadow: var(--shadow-card);
+  border: var(--border-card);
   display: grid;
   gap: 10px;
   align-content: start;
 }
 
 .panel h2 {
-  margin: 8px 0 0;
-  font-size: 1.05rem;
+  margin: var(--space-sm) 0 0;
+  font-size: var(--font-size-h2);
   display: inline-block;
-  padding: 4px 8px;
-  background: #efe9fb;
-  border-radius: 8px;
-  border: 1px solid #e0d6f6;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-accent-light);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-accent-light-border);
 }
 
 /* grille de contrôles */
 .controls-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-sm);
 }
 .controls-grid label {
   display: grid;
-  gap: 4px;
-  background: #f7f4fd;
-  padding: 6px 8px;
-  border-radius: 8px;
-  border: 1px dashed #d8cdef;
+  gap: var(--space-xs);
+  background: var(--color-control-bg);
+  padding: 6px var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-control-border);
   min-width: 0;
 }
 
 
 /* contrôle par défaut flexbox (spécificité + forte) */
 .controls-grid label.is-default {
-  border-color: #22c55e !important;
-  background: #ecfdf5 !important; /* <-- important aussi */
+  border-color: var(--color-default) !important;
+  background: var(--color-default-bg) !important; /* <-- important aussi */
 }
 
 .controls-grid label.is-default select {
-  border-color: #22c55e !important;
-  color: #166534 !important;
+  border-color: var(--color-default) !important;
+  color: var(--color-default-text) !important;
   font-weight: 700;
 }
 
@@ -130,11 +212,11 @@ select, input {
   content: "défaut";
   justify-self: start;
   font-size: .75rem;
-  color: #166534;
-  background: #bbf7d0;
-  border: 1px solid #22c55e;
+  color: var(--color-default-text);
+  background: var(--color-default-badge);
+  border: 1px solid var(--color-default);
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   width: fit-content;
 }
 
@@ -144,7 +226,7 @@ select, input {
 .rightCol {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--space-lg);
   align-items: start;
   min-width: 0; /* grid item peut rétrécir */
 }
@@ -152,24 +234,24 @@ select, input {
 /* cartes droites */
 .codeArea,
 .demoArea {
-  background: #ffffff;
-  border-radius: 14px;
-  padding: 14px;
-  box-shadow: 0 8px 20px rgba(30, 0, 80, .08);
-  border: 2px solid #ebe6f4;
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: var(--space-card);
+  box-shadow: var(--shadow-card);
+  border: var(--border-card);
   display: grid;
-  gap: 8px;
+  gap: var(--space-sm);
   align-content: start;
   min-width: 0;  /* essentiel en grid */
 }
 
 .codeArea h2,
-.demoArea h2{
+.demoArea h2 {
   margin: 0;
-  font-size: 1.05rem;
-  background: #ffffff;
-  border: 2px solid #ebe6f4;
-  border-radius: 10px;
+  font-size: var(--font-size-h2);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-md);
   padding: 6px 10px;
   width: fit-content;
 }
@@ -185,15 +267,14 @@ select, input {
 /* ---------------- DEMO FLEX ---------------- */
 /* container cible : largeur FIXE, jamais max-content */
 .demo {
-  background: #6f4aa8;
-  border-radius: 12px;
-  padding: 8px;
-  border: 3px solid #4b2e78;
+  background: var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-sm);
+  border: 3px solid var(--color-accent-dark);
 
   display: flex;
-  gap: 8px;          /* écrasé par JS */
+  gap: var(--space-sm);          /* écrasé par JS */
 
-  
   height: 300px;
 
   width: 100%;
@@ -205,9 +286,9 @@ select, input {
 
 /* items : pas de min-width bloquante => flex-basis visible */
 .item {
-  background: #f4a133;
-  border: 2px solid #c77712;
-  border-radius: 8px;
+  background: var(--color-item);
+  border: 2px solid var(--color-item-border);
+  border-radius: var(--radius-sm);
 
   min-width: 0;
   min-height: 50px;
@@ -215,18 +296,18 @@ select, input {
 
   display: grid;
   place-items: center;
-  color: #1b1204;
+  color: var(--color-item-text);
   font-weight: 800;
   font-size: 1.1rem;
 }
 
 /* hauteurs initiales différentes */
-.item:nth-child(1){ min-height: 60px; }
-.item:nth-child(2){ min-height: 80px; }
-.item:nth-child(3){ min-height: 70px; }
-.item:nth-child(4){ min-height: 100px; }
-.item:nth-child(5){ min-height: 90px; }
-.item:nth-child(6){ min-height: 80px; }
+.item:nth-child(1) { min-height: 60px; }
+.item:nth-child(2) { min-height: 80px; }
+.item:nth-child(3) { min-height: 70px; }
+.item:nth-child(4) { min-height: 100px; }
+.item:nth-child(5) { min-height: 90px; }
+.item:nth-child(6) { min-height: 80px; }
 
 .item.is-target {
   outline: 3px dashed #fff;
@@ -236,10 +317,11 @@ select, input {
 /* ---------------- CODE ---------------- */
 .code {
   margin: 0;
-  padding: 10px 12px;
-  background: #121018;
-  color: #dcd7ea;
-  border-radius: 8px;
+  padding: 10px var(--space-md);
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: var(--code-border);
+  border-radius: var(--radius-sm);
   font-size: .9rem;
   line-height: 1.35;
   overflow-x: auto;
@@ -247,34 +329,14 @@ select, input {
   tab-size: 2;
 }
 
-  /*pour fond blanc pour impression des cartes*/
-  /*
-  .code{
-    background: #f8f8f8;   
-    color: #1e1e1e;
-    border: 1px solid #e1e4e8;
-  }
-  */
-  
+.code.is-hidden { display: none; }
 
-.code.is-hidden { display:none; }
-
-/* --- Couleurs type VS Code Dark+ --- */
-.tok-sel  { color: #DCDCAA; }  /* sélecteurs -> même teinte que fonctions Dark+ */
-.tok-prop { color: #7dd3fc; }  /* propriétés -> couleur "keyword" */
-.tok-val  { color: #d58565; }  /* valeurs -> couleur "string" */
-.tok-com  { color: #6A9955; font-style: italic; }  /* commentaires */
-.tok-brace{ color: #D4D4D4; }  /* gris clair (couleur texte par défaut Dark+) */
-
-/* Variante Light Modern pour impression des cartes */
-/*
-
-.tok-sel   { color: #8d5c37; }  
-.tok-prop  { color: #0f53a7; }  
-.tok-val   { color: #8A2C2C; }  
-.tok-com   { color: #4fc428; font-style: italic; } 
-.tok-brace { color: #2B2B2B; }
-*/
+/* --- Coloration syntaxique (voir variables --tok-*) --- */
+.tok-sel   { color: var(--tok-sel); }
+.tok-prop  { color: var(--tok-prop); }
+.tok-val   { color: var(--tok-val); }
+.tok-com   { color: var(--tok-com); font-style: italic; }
+.tok-brace { color: var(--tok-brace); }
 
 
 
